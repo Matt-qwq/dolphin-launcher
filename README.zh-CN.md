@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/budicuy/dolphin-launcher/releases"><img src="https://img.shields.io/github/v/release/budicuy/dolphin-launcher?include_prereleases&label=release&color=f33ce9" alt="最新版本" /></a>
+  <a href="https://github.com/budicuy/dolphin-launcher/releases"><img src="https://img.shields.io/github/v/release/budicuy/dolphin-launcher?include_prereleases&label=upstream&color=f33ce9" alt="最新版本" /></a>
   <a href="https://dolphinlauncher.vercel.app"><img src="https://img.shields.io/badge/website-dolphinlauncher.vercel.app-7c3aed" alt="项目官网" /></a>
   <a href="https://github.com/budicuy/dolphin-proton"><img src="https://img.shields.io/badge/runtime-Dolphin%20Proton-2563eb?logo=github" alt="Dolphin Proton" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/budicuy/dolphin-launcher?color=22c55e" alt="MIT 许可证" /></a>
@@ -16,11 +16,16 @@
 
 # Dolphin Launcher
 
+> 本仓库 fork 自最上游 [budicuy/dolphin-launcher](https://github.com/budicuy/dolphin-launcher)，保留了 [Fuck-GH-Admin 社区分支](https://github.com/Fuck-GH-Admin/dolphin-launcher) 的修复：**《白银之城》国服**原生下载与启动、内置游戏描述的多语言翻译，以及安装包内附带 MIT 许可证。感谢原作者 [budicuy](https://github.com/budicuy) 和两个项目的所有贡献者。
+
 Dolphin Launcher 是一款用 Rust 和 [GPUI](https://www.gpui.rs/) 编写的 Linux 原生桌面游戏启动器。你可以直接在 Dolphin Launcher 中下载、更新、修复和运行受支持的 Windows 游戏，无需为每款游戏单独安装官方启动器。
 
 | 经典模式 | 手柄模式 |
 | :---: | :---: |
 | ![经典模式](.github/assets/classic-mode.webp) | ![手柄模式](.github/assets/gamepad-mode.webp) |
+| 《白银之城》国服（经典模式） | 《白银之城》国服（手柄模式） |
+| :---: | :---: |
+| ![国服经典模式](.github/assets/classic-mode-zh-CN.webp) | ![国服手柄模式](.github/assets/gamepad-mode-zh-CN.webp) |
 
 ## 安装
 
@@ -29,7 +34,19 @@ Dolphin Launcher 是一款用 Rust 和 [GPUI](https://www.gpui.rs/) 编写的 Li
 - 64 位 Linux 发行版，`glibc >= 2.35`，例如 Ubuntu 22.04+、Debian 12+、Fedora 39+、Arch Linux、openSUSE Tumbleweed 或 SteamOS 3.6+。
 - Wayland 或 X11 桌面环境。
 
-### 快速安装
+### 构建本分支
+
+本分支包含《白银之城》国服支持和多语言游戏描述，源码构建请使用下面命令（需要 Rust 2024、Clang、mold、LLVM、LLD 及下方[从源码构建](#从源码构建与开发) 所述的 Linux 开发库）。安装脚本和启动器默认更新仍使用上游发布版本。
+
+```sh
+git clone https://github.com/Matt-qwq/dolphin-launcher.git
+cd dolphin-launcher
+rustup target add x86_64-pc-windows-msvc
+cargo build --locked --release -p dolphin-launcher
+./target/release/dolphin-launcher
+```
+
+### 从上游快速安装
 
 运行以下命令安装最新测试版。目前仅开放 `beta` 渠道，后续将提供 `stable` 稳定版渠道。
 
@@ -63,7 +80,7 @@ Dolphin Launcher 内置 14 款游戏，支持直接下载、更新、修复和�
 | 战双帕弥什 | Punishing: Gray Raven |
 | 明日方舟：终末地 | Arknights: Endfield |
 | 异环 | Neverness to Everness |
-| 白银之城 | Silver Palace |
+| 白银之城（全球服与国服） | Silver Palace |
 | 伊莫 | Aniimo |
 | 星布谷地 | Petit Planet |
 | 明日方舟 | Arknights |
@@ -74,7 +91,7 @@ Dolphin Launcher 内置 14 款游戏，支持直接下载、更新、修复和�
 
 ## 问题反馈与游戏支持申请
 
-如果遇到问题，或希望启动器支持更多游戏，可以在 GitHub 上选择相应的表单。
+本分支的翻译或国服适配问题可向[本仓库提交修改](https://github.com/Matt-qwq/dolphin-launcher/pulls)。如果在上游版本也能复现，可向上游[报告问题](https://github.com/budicuy/dolphin-launcher/issues/new?template=bug_report.yml)或[申请支持新游戏](https://github.com/budicuy/dolphin-launcher/issues/new?template=game_request.yml)：
 
 - [报告问题](https://github.com/budicuy/dolphin-launcher/issues/new?template=bug_report.yml)
 - [申请支持新游戏](https://github.com/budicuy/dolphin-launcher/issues/new?template=game_request.yml)

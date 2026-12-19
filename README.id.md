@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/budicuy/dolphin-launcher/releases"><img src="https://img.shields.io/github/v/release/budicuy/dolphin-launcher?include_prereleases&label=release&color=f33ce9" alt="Rilis Terbaru" /></a>
+  <a href="https://github.com/budicuy/dolphin-launcher/releases"><img src="https://img.shields.io/github/v/release/budicuy/dolphin-launcher?include_prereleases&label=upstream&color=f33ce9" alt="Rilis Terbaru" /></a>
   <a href="https://dolphinlauncher.vercel.app"><img src="https://img.shields.io/badge/website-dolphinlauncher.vercel.app-7c3aed" alt="Website" /></a>
   <a href="https://github.com/budicuy/dolphin-proton"><img src="https://img.shields.io/badge/runtime-Dolphin%20Proton-2563eb?logo=github" alt="Dolphin Proton" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/budicuy/dolphin-launcher?color=22c55e" alt="Lisensi MIT" /></a>
@@ -15,6 +15,8 @@
 </p>
 
 # Dolphin Launcher
+
+> Fork ini berbasis pada [budicuy/dolphin-launcher](https://github.com/budicuy/dolphin-launcher)—proyek asal paling utama—dan membawa perbaikan dari [branch komunitas Fuck-GH-Admin](https://github.com/Fuck-GH-Admin/dolphin-launcher): dukungan bawaan untuk Silver Palace versi Tiongkok daratan, deskripsi game bawaan terjemahan, dan pengiriman lisensi MIT bersama paket rilis. Terima kasih kepada [budicuy](https://github.com/budicuy) dan para kontributor kedua proyek.
 
 Dolphin Launcher adalah launcher game desktop native untuk Linux yang ditulis dengan Rust dan [GPUI](https://www.gpui.rs/). Kamu bisa mengunduh, memperbarui, memperbaiki, dan menjalankan game PC Windows langsung lewat Dolphin Launcher tanpa harus memasang launcher resmi masing-masing game.
 
@@ -29,7 +31,19 @@ Dolphin Launcher adalah launcher game desktop native untuk Linux yang ditulis de
 - Distro Linux 64-bit dengan `glibc >= 2.35` (Ubuntu 22.04+, Debian 12+, Fedora 39+, Arch Linux, openSUSE Tumbleweed, SteamOS 3.6+)
 - Sesi desktop Wayland atau X11
 
-### Pasang Cepat
+### Kompilasi fork ini
+
+Untuk dukungan bawaan Silver Palace CN dan deskripsi game terjemahan di fork ini, kompilasi repositori ini dengan Rust 2024, Clang, mold, LLVM, LLD, dan pustaka Linux dalam [panduan kompilasi](README.zh-CN.md). Skrip instalasi dan pembaruan bawaan launcher menggunakan rilis proyek asal.
+
+```sh
+git clone https://github.com/Matt-qwq/dolphin-launcher.git
+cd dolphin-launcher
+rustup target add x86_64-pc-windows-msvc
+cargo build --locked --release -p dolphin-launcher
+./target/release/dolphin-launcher
+```
+
+### Pemasangan cepat dari proyek asal
 
 Jalankan perintah berikut untuk memasang rilis terbaru (saat ini hanya tersedia kanal `beta`, kanal `stable` menyusul):
 
@@ -57,7 +71,7 @@ Dolphin Launcher mendukung 14 game bawaan untuk unduh, update, repair, maupun im
 - Punishing: Gray Raven
 - Arknights: Endfield
 - Neverness to Everness
-- Silver Palace
+- Silver Palace (global dan Tiongkok daratan)
 - Aniimo
 - Petit Planet
 - Arknights
@@ -68,7 +82,7 @@ Di luar daftar di atas, kamu bisa menambahkan game Windows lain melalui fitur **
 
 ## Laporan Bug & Permintaan Game
 
-Menemukan bug atau ingin mengusulkan game baru? Buka issue langsung di GitHub:
+Untuk perubahan terjemahan atau dukungan Tiongkok daratan, [kirim pull request di sini](https://github.com/Matt-qwq/dolphin-launcher/pulls). Gunakan tautan proyek asal di bawah ini untuk masalah yang juga muncul di versi asal atau permintaan game baru:
 
 - [Laporkan Bug](https://github.com/budicuy/dolphin-launcher/issues/new?template=bug_report.yml)
 - [Usulkan Game Baru](https://github.com/budicuy/dolphin-launcher/issues/new?template=game_request.yml)
