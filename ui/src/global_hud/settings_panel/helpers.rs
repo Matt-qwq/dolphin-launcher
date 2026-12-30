@@ -22,6 +22,8 @@ pub const GAME_REQUEST_ISSUE_URL: &str =
     "https://github.com/budicuy/dolphin-launcher/issues/new?template=game_request.yml";
 /// Official Dolphin Launcher website URL.
 pub const ABOUT_WEBSITE_URL: &str = "https://dolphinlauncher.vercel.app/";
+/// Repository for this fork (based on budicuy, carrying the Fuck-GH-Admin community fixes).
+pub const ABOUT_FORK_URL: &str = "https://github.com/Matt-qwq/dolphin-launcher";
 /// Official Dolphin Launcher GitHub repository URL.
 pub const ABOUT_GITHUB_URL: &str = "https://github.com/budicuy/dolphin-launcher";
 /// Official Dolphin Proton GitHub repository URL.

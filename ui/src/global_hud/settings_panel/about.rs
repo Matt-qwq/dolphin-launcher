@@ -220,6 +220,17 @@ impl SettingsPanel {
                 cx,
             ),
             self.render_about_link_row(
+                "gp_set_row_about_fork",
+                "gp_set_btn_about_fork",
+                cx.tr("settings.about_fork_repo"),
+                "github.com/Matt-qwq/dolphin-launcher",
+                cx.tr("settings.about_open_github"),
+                "icons/github.svg",
+                ABOUT_FORK_URL,
+                t,
+                cx,
+            ),
+            self.render_about_link_row(
                 "gp_set_row_about_github",
                 "gp_set_btn_about_github",
                 cx.tr("settings.about_github_repo"),
